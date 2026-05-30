@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFIR Forensic Workstation // Tactical Investigation Console</title>
+    <meta name="description" content="Interactive Digital Forensics and Incident Response portfolio. View cases, run registry scans, and execute forensic diagnostics in real-time.">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CRT scanline and flicker effect overlays -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Canvas for dynamic Hex Dump background -->
+    <canvas id="hex-canvas"></canvas>
+
+    <!-- App Container -->
+    <div class="dashboard-container">
+        <!-- HUD Header -->
+        <header class="hud-header" id="hud-header">
+            <div class="header-left">
+                <div class="blinking-node"></div>
+                <h1 class="logo-title">DFIR-MONITOR // HOST:ANALYST-WS</h1>
+            </div>
+            <div class="header-center">
+                <div class="hud-stat">
+                    <span class="stat-label">DEC-DECRYPTOR:</span>
+                    <span class="stat-value text-glow-green" id="decryptor-status">ONLINE // SECURE</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="stat-label">SYS-LOAD:</span>
+                    <span class="stat-value text-glow-orange" id="system-load">0.42 TFLOP/S</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="stat-label">MEMORY-DUMP:</span>
+                    <span class="stat-value text-glow-cyan" id="mem-status">14.2 GB / 64 GB</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="clock-display" id="clock-display">00:00:00 UTC</div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            <!-- Left Panel: Diagnostics & Skills -->
+            <section class="grid-panel panel-left" id="panel-diagnostics">
+                <div class="panel-header">
+                    <span class="panel-tag">[SYS.DIAGNOSTICS]</span>
+                    <h2>ANALYST PROFILE</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Bio Section -->
+                    <div class="profile-card">
+                        <div class="avatar-container">
+                            <!-- Visual placeholder using pure CSS glowing rings and matrix grid -->
+                            <div class="avatar-hud">
+                                <div class="ring outer-ring"></div>
+                                <div class="ring inner-ring"></div>
+                                <div class="avatar-core">DFIR</div>
+                            </div>
+                        </div>
+                        <div class="bio-text">
+                            <h3>ID: DFIR-AGENT-0x50</h3>
+                            <p>Digital Forensics & Incident Response Specialist. Specializing in volatile memory analysis, dynamic malware debugging, and tracing system intrusion timelines.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skills Matrix -->
+                    <div class="skills-matrix">
+                        <h3>SKILLS MATRIX</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Memory Forensics (Volatility)</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bar-green" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Network Forensics (Wireshark/Zeek)</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bar-cyan" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Malware Reverse Engineering</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bar-orange" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Incident Response & Threat Hunting</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bar-purple" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Scripting & Automation (Python/Bash)</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bar-green" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Evidence Locker (Portfolio Cases) -->
+            <section class="grid-panel panel-center" id="panel-evidence">
+                <div class="panel-header">
+                    <span class="panel-tag">[ACTIVE.EVIDENCE.LOCKER]</span>
+                    <h2>INVESTIGATION FILES</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Case Cards -->
+                    <div class="evidence-locker">
+                        <div class="case-card" id="case-shadowkey">
+                            <div class="case-badge">CASE_0492</div>
+                            <h3>Operation ShadowKey</h3>
+                            <p class="case-type">Ransomware Behavioral Analysis</p>
+                            <p class="case-desc">Decompiled a custom ransomware variant. Isolated its thread encryption logic and mapped registry modifications used for persistence.</p>
+                            <div class="case-tags">
+                                <span class="tag">Ghidra</span>
+                                <span class="tag">Registry</span>
+                                <span class="tag">AES-256</span>
+                            </div>
+                            <a href="#" class="case-link-btn" onclick="executeCaseScan('shadowkey')">RUN SCAN ANALYSIS</a>
+                        </div>
+
+                        <div class="case-card" id="case-beacon">
+                            <div class="case-badge">CASE_0713</div>
+                            <h3>Stealth Beacon PCAP</h3>
+                            <p class="case-type">Network Lateral Movement</p>
+                            <p class="case-desc">Analyzed network captures detecting DNS tunneling beacons. Identified compromised SSH nodes and traced SMB authentication hopping.</p>
+                            <div class="case-tags">
+                                <span class="tag">Wireshark</span>
+                                <span class="tag">DNS Tunnel</span>
+                                <span class="tag">Lateral Flow</span>
+                            </div>
+                            <a href="#" class="case-link-btn" onclick="executeCaseScan('beacon')">RUN SCAN ANALYSIS</a>
+                        </div>
+
+                        <div class="case-card" id="case-carver">
+                            <div class="case-badge">CASE_0884</div>
+                            <h3>Memory Carving Toolkit</h3>
+                            <p class="case-type">Volatile Memory Reconstruction</p>
+                            <p class="case-desc">Authored custom script plugins for Volatility to parse virtual address structures and rebuild process binaries injected into memory.</p>
+                            <div class="case-tags">
+                                <span class="tag">Volatility</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Memory Dump</span>
+                            </div>
+                            <a href="#" class="case-link-btn" onclick="executeCaseScan('carver')">RUN SCAN ANALYSIS</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Shell Console & Encrypted Comms -->
+            <section class="grid-panel panel-right" id="panel-shell">
+                <!-- Upper half: Shell console -->
+                <div class="console-box">
+                    <div class="panel-header">
+                        <span class="panel-tag">[INVESTIGATIVE.SHELL.v1.0.4]</span>
+                        <h2>FORENSIC SHELL</h2>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="terminal-output" id="terminal-output">
+                            <div class="term-line">System diagnostic initializing...</div>
+                            <div class="term-line">Target: DFIR Forensic Workstation v1.0.4</div>
+                            <div class="term-line">Establishing shell interface... Connection secure.</div>
+                            <div class="term-line text-glow-green">Type 'help' to list available forensic commands.</div>
+                            <div class="term-line">&nbsp;</div>
+                        </div>
+                        <div class="terminal-input-line">
+                            <span class="terminal-prompt">analyst@DFIR-WS:~$</span>
+                            <input type="text" id="terminal-input" placeholder="Enter command..." autocomplete="off" autofocus>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower half: Secured Comms Transmission (Contact) -->
+                <div class="comms-box">
+                    <div class="panel-header">
+                        <span class="panel-tag">[ENCRYPTED.TRANSMISSION]</span>
+                        <h2>SECURE COMMS</h2>
+                    </div>
+                    <form class="contact-form" id="contact-form" onsubmit="handleSecureSend(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="form-sender">SENDER_ID:</label>
+                                <input type="text" id="form-sender" placeholder="Name/Agency" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-channel">COMMS_CHANNEL:</label>
+                                <input type="email" id="form-channel" placeholder="email@address.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-evidence">ENCRYPTED_MESSAGE:</label>
+                            <textarea id="form-evidence" rows="3" placeholder="Enter secure transmission content..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submit-btn">
+                            <span class="btn-scanlines"></span>
+                            TRANSMIT_SECURE_PAYLOAD
+                        </button>
+                    </form>
+                    <div class="comms-status-log" id="comms-status-log">
+                        CONSOLE STANDBY // READY FOR TRANSMISSION
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer status bar -->
+        <footer class="hud-footer">
+            <div class="footer-item">CORE: <span class="val-active">ACTIVE</span></div>
+            <div class="footer-item">DB_SYMBOLS: <span class="val-active">LOADED</span></div>
+            <div class="footer-item">INT_PROT: <span class="val-active">IPSEC_ACTIVE</span></div>
+            <div class="footer-item">LOG_INTEGRITY: <span class="val-green">STABLE</span></div>
+            <div class="footer-item footer-copyright">CLASSIFIED CONSOLE - FOR AUTHORIZED INVESTIGATORS ONLY</div>
+        </footer>
+    </div>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+</body>
+</html>
